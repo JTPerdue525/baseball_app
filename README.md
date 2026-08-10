@@ -1,18 +1,189 @@
-# React + Vite
+# Baseball Stats App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A baseball statistics application that allows users to search for MLB players by name and view their career and season-by-season batting statistics.
 
-Currently, two official plugins are available:
+The app uses the pybaseball Python library to retrieve player information and statistics from baseball data sources.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+🔎 Search for MLB players by first and last name
+📊 View career batting statistics
+📅 View season-by-season batting statistics
+⚾ Display common batting statistics including:
+Games Played (G)
+Plate Appearances (PA)
+At Bats (AB)
+Runs (R)
+Hits (H)
+Home Runs (HR)
+Runs Batted In (RBI)
+Walks (BB)
+Strikeouts (SO)
+Batting Average (BA)
+On-Base Percentage (OBP)
+Slugging Percentage (SLG)
+On-Base Plus Slugging (OPS)
+Display MLB and Baseball Reference player IDs
+Uses pybaseball caching to reduce repeated data requests
 
-## React Compiler
+## Technologies Used
+Python
+pybaseball
+Pandas
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Installation
+1. Clone the repository
+git clone https://github.com/your-username/baseball-stats-app.git
+cd baseball-stats-app
+2. Create a virtual environment
+python -m venv venv
 
-Note: This will impact Vite dev & build performances.
+Activate the virtual environment:
 
-## Expanding the Oxlint configuration
+Windows:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+venv\Scripts\activate
+
+macOS/Linux:
+
+source venv/bin/activate
+3. Install dependencies
+pip install pybaseball
+Running the Application
+
+Run the Python application:
+
+python main.py
+
+You will be prompted to enter an MLB player's name:
+
+Enter a player's name: Chipper Jones
+
+The application will search for the player and display their career statistics followed by their statistics for each season.
+
+Example
+Enter a player's name: Chipper Jones
+
+Chipper Jones
+MLBAM ID: 114755 | Baseball Reference ID: jonesch01
+
+Career Totals
+
+G      2499
+PA     ...
+AB     ...
+R      ...
+H      ...
+HR     ...
+RBI    ...
+BB     ...
+SO     ...
+BA     ...
+OBP    ...
+SLG    ...
+OPS    ...
+
+Season-by-Season
+
+1995
+G      ...
+PA     ...
+AB     ...
+...
+
+1996
+G      ...
+PA     ...
+AB     ...
+...
+How It Works
+
+The application uses playerid_lookup() from pybaseball to find the requested player.
+
+After finding the player, the application retrieves their Baseball Reference ID and uses get_splits() to retrieve their statistics.
+
+The process is:
+
+User enters player name
+        ↓
+Parse first and last name
+        ↓
+Search for player
+        ↓
+Retrieve player IDs
+        ↓
+Retrieve career statistics
+        ↓
+Retrieve individual seasons
+        ↓
+Display statistics
+Error Handling
+
+The application handles several potential problems, including:
+
+Player cannot be found
+Invalid name input
+Missing statistics for a particular season
+Errors while retrieving statistics
+
+For example:
+
+Enter a player's name: John Smith
+
+No player found for John Smith
+Future Improvements
+
+Some planned improvements for the project include:
+
+Finish the React frontend
+
+Display statistics in tables instead of the terminal
+
+Add player headshots and team information
+
+Add advanced statistics
+
+Allow users to compare multiple players
+
+Add pitching statistics
+
+Add fielding statistics
+
+Create a REST API connecting the Python backend to the React frontend
+
+Add player autocomplete/search suggestions
+
+Improve handling of players with the same name
+
+Project Structure
+
+The current working project structure is:
+
+baseball-stats-app/
+│
+├── webScrape.py
+├── README.md
+│
+└── venv/
+
+As the project grows into a full-stack application, the structure could become:
+
+baseball-stats-app/
+│
+├── backend/
+│   ├── main.py
+│   ├── api/
+│   └── services/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── requirements.txt
+└── README.md
+
+## Goal
+The goal of this project is to create an easy-to-use baseball statistics application while practicing Python and React
+
+## License
+This project is for educational and portfolio purposes.
