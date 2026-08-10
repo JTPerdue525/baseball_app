@@ -2,65 +2,91 @@
 
 A baseball statistics application that allows users to search for MLB players by name and view their career and season-by-season batting statistics.
 
-The app uses the pybaseball Python library to retrieve player information and statistics from baseball data sources.
+The app uses the **pybaseball** Python library to retrieve player information and statistics from baseball data sources.
 
 ## Features
-🔎 Search for MLB players by first and last name
-📊 View career batting statistics
-📅 View season-by-season batting statistics
-⚾ Display common batting statistics including:
-Games Played (G)
-Plate Appearances (PA)
-At Bats (AB)
-Runs (R)
-Hits (H)
-Home Runs (HR)
-Runs Batted In (RBI)
-Walks (BB)
-Strikeouts (SO)
-Batting Average (BA)
-On-Base Percentage (OBP)
-Slugging Percentage (SLG)
-On-Base Plus Slugging (OPS)
-Display MLB and Baseball Reference player IDs
-Uses pybaseball caching to reduce repeated data requests
+
+* 🔎 Search for MLB players by first and last name
+* 📊 View career batting statistics
+* 📅 View season-by-season batting statistics
+* ⚾ Display common batting statistics, including:
+
+  * Games Played (G)
+  * Plate Appearances (PA)
+  * At Bats (AB)
+  * Runs (R)
+  * Hits (H)
+  * Home Runs (HR)
+  * Runs Batted In (RBI)
+  * Walks (BB)
+  * Strikeouts (SO)
+  * Batting Average (BA)
+  * On-Base Percentage (OBP)
+  * Slugging Percentage (SLG)
+  * On-Base Plus Slugging (OPS)
+* 🆔 Display MLB and Baseball Reference player IDs
+* 💾 Uses pybaseball caching to reduce repeated data requests
 
 ## Technologies Used
-Python
-pybaseball
-Pandas
+
+* Python
+* pybaseball
+* Pandas
 
 ## Installation
-1. Clone the repository
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/your-username/baseball-stats-app.git
 cd baseball-stats-app
-2. Create a virtual environment
+```
+
+### 2. Create a Virtual Environment
+
+```bash
 python -m venv venv
+```
 
 Activate the virtual environment:
 
-Windows:
+**Windows**
 
+```bash
 venv\Scripts\activate
+```
 
-macOS/Linux:
+**macOS/Linux**
 
+```bash
 source venv/bin/activate
-3. Install dependencies
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install pybaseball
-Running the Application
+```
+
+## Running the Application
 
 Run the Python application:
 
-python main.py
+```bash
+python webScrape.py
+```
 
 You will be prompted to enter an MLB player's name:
 
+```text
 Enter a player's name: Chipper Jones
+```
 
 The application will search for the player and display their career statistics followed by their statistics for each season.
 
-Example
+## Example
+
+```text
 Enter a player's name: Chipper Jones
 
 Chipper Jones
@@ -95,14 +121,17 @@ G      ...
 PA     ...
 AB     ...
 ...
-How It Works
+```
 
-The application uses playerid_lookup() from pybaseball to find the requested player.
+## How It Works
 
-After finding the player, the application retrieves their Baseball Reference ID and uses get_splits() to retrieve their statistics.
+The application uses `playerid_lookup()` from **pybaseball** to find the requested player.
+
+After finding the player, the application retrieves their Baseball Reference ID and uses `get_splits()` to retrieve their statistics.
 
 The process is:
 
+```text
 User enters player name
         ↓
 Parse first and last name
@@ -116,57 +145,58 @@ Retrieve career statistics
 Retrieve individual seasons
         ↓
 Display statistics
-Error Handling
+```
+
+## Error Handling
 
 The application handles several potential problems, including:
 
-Player cannot be found
-Invalid name input
-Missing statistics for a particular season
-Errors while retrieving statistics
+* Player cannot be found
+* Invalid name input
+* Missing statistics for a particular season
+* Errors while retrieving statistics
 
 For example:
 
+```text
 Enter a player's name: John Smith
 
 No player found for John Smith
-Future Improvements
+```
+
+## Future Improvements
 
 Some planned improvements for the project include:
 
-Finish the React frontend
+* [ ] Finish the React frontend
+* [ ] Display statistics in tables instead of the terminal
+* [ ] Add player headshots and team information
+* [ ] Add advanced statistics
+* [ ] Allow users to compare multiple players
+* [ ] Add pitching statistics
+* [ ] Add fielding statistics
+* [ ] Create a REST API connecting the Python backend to the React frontend
+* [ ] Add player autocomplete/search suggestions
+* [ ] Improve handling of players with the same name
 
-Display statistics in tables instead of the terminal
+## Project Structure
 
-Add player headshots and team information
+### Current Working Structure
 
-Add advanced statistics
-
-Allow users to compare multiple players
-
-Add pitching statistics
-
-Add fielding statistics
-
-Create a REST API connecting the Python backend to the React frontend
-
-Add player autocomplete/search suggestions
-
-Improve handling of players with the same name
-
-Project Structure
-
-The current working project structure is:
-
+```text
 baseball-stats-app/
 │
 ├── webScrape.py
 ├── README.md
 │
 └── venv/
+```
+
+### Planned Full-Stack Structure
 
 As the project grows into a full-stack application, the structure could become:
 
+```text
 baseball-stats-app/
 │
 ├── backend/
@@ -181,9 +211,12 @@ baseball-stats-app/
 │
 ├── requirements.txt
 └── README.md
+```
 
 ## Goal
-The goal of this project is to create an easy-to-use baseball statistics application while practicing Python and React
+
+The goal of this project is to create an easy-to-use baseball statistics application while practicing **Python and React**.
 
 ## License
+
 This project is for educational and portfolio purposes.
