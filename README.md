@@ -32,6 +32,7 @@ The app uses the **pybaseball** Python library to retrieve player information an
 * Python
 * pybaseball
 * Pandas
+* React
 
 ## Installation
 
